@@ -13,10 +13,6 @@ plugins {
     kotlin("multiplatform")
 }
 
-// Read an optional Gradle property at configuration time so callers can trigger a configuration
-// cache miss on the second build (e.g. -PccKey=2), matching AndroidX's verifyUpToDate harness.
-providers.gradleProperty("ccKey").orNull
-
 @DisableCachingByDefault(because = "Reproducer task")
 abstract class ProduceStaticLibTask : DefaultTask() {
     @get:OutputFile
